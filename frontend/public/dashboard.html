@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    .card {
+      padding: 20px;
+      margin-bottom: 20px;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+    h2 {
+      color: #333;
+    }
+    #route-info {
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    #route-info h3 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Dashboard</h1>
+
+  <div class="card">
+    <h2>Origin:</h2>
+    <p id="origin">Not available</p>
+  </div>
+
+  <div class="card">
+    <h2>Destination:</h2>
+    <p id="destination">Not available</p>
+  </div>
+
+  <div class="card">
+    <h2>Distance:</h2>
+    <p id="distance">Not available</p>
+  </div>
+
+  <div class="card">
+    <h2>Duration:</h2>
+    <p id="duration">Not available</p>
+  </div>
+
+  <div id="route-info" class="card" style="display: none;">
+    <h3>Route Details</h3>
+    <p id="saved-origin"></p>
+    <p id="saved-destination"></p>
+    <p id="saved-distance"></p>
+    <p id="saved-duration"></p>
+  </div>
+
+  <!-- Load external dashboard logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const routeData = JSON.parse(localStorage.getItem('lastSavedRoute'));
+
+      if (routeData) {
+        document.getElementById('origin').textContent = `Lat: ${routeData.from.lat}, Lng: ${routeData.from.lng}`;
+        document.getElementById('destination').textContent = routeData.destination;
+        document.getElementById('distance').textContent = routeData.distance;
+        document.getElementById('duration').textContent = routeData.time;
+
+        // Show saved route details in a separate card
+        document.getElementById('route-info').style.display = 'block';
+        document.getElementById('saved-origin').textContent = `Origin: Lat: ${routeData.from.lat}, Lng: ${routeData.from.lng}`;
+        document.getElementById('saved-destination').textContent = `Destination: ${routeData.destination}`;
+        document.getElementById('saved-distance').textContent = `Distance: ${routeData.distance}`;
+        document.getElementById('saved-duration').textContent = `Duration: ${routeData.time}`;
+      }
+    });
+  </script>
+
+</body>
+</html>
